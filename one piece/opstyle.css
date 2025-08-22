@@ -1,0 +1,277 @@
+:root {
+  --background-color: #fff;
+  --text-color: #111;
+  --nav-bg: #e0e0e0;
+  --card-bg: #f9f9f9;
+  --accent-color: #000;
+}
+/* All your CSS here (copy from <style> section) */
+/* Too long to paste again, but copy everything from your <style> tag into this file */
+:root {
+      --background-color: #fff;
+      --text-color: #111;
+      --nav-bg: #e0e0e0;
+      --card-bg: #f9f9f9;
+      --accent-color: #000;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+    header {
+      background-color: #f1f1f1;
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid #ccc;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.75rem;
+    }
+    header p {
+      margin: 0.5rem 0 0;
+      font-size: 1rem;
+      color: #444;
+    }
+   nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #3675af;
+  color: #fff;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+.nav-links,
+.nav-auth {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 5px 10px;
+  transition: all 0.2s ease;
+}
+
+/* Underline effect on hover or tap */
+nav a:hover,
+nav a:focus,
+nav a:active {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: #222;
+    }
+    section {
+      margin-bottom: 3rem;
+    }
+    .crew {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .crew-member {
+      background: var(--card-bg);
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: box-shadow 0.3s ease;
+    }
+    .crew-member:hover {
+      box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+    }
+    .crew-member img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+    }
+    .crew-member h3 {
+      margin: 0.5rem 0;
+      font-size: 1.25rem;
+    }
+    .crew-member p {
+      font-size: 0.95rem;
+      color: #666;
+    }
+    .design-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.5rem;
+    }
+    .design-box {
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .design-box img {
+      max-width: 100%;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+    .design-box p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    footer {
+      background: #f1f1f1;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #333;
+      border-top: 1px solid #ccc;
+    }
+    /* Modal Styling */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.85);
+}
+
+.modal-content {
+  display: block;
+  margin: auto;
+  max-width: 90%;
+  max-height: 80vh;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(255,255,255,0.2);
+}
+
+.close {
+  position: absolute;
+  top: 30px;
+  right: 45px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.close:hover,
+.close:focus {
+  color: #f00;
+}
+
+.hero-header {
+  background: url('images/onepiecelogo.jpg') no-repeat center top;
+  background-size: auto 500px; /* Adjust height to fully show letters */
+  background-attachment: fixed;
+
+  position: relative;
+  height: 440px;
+  display: flex;
+  align-items: flex-start; /* Align content to top */
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding-top: 220px; /* Push text below logo */
+}
+
+
+.hero-header::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: url('https://tse1.mm.bing.net/th/id/OIP.Zj4ZhKxCMiRbjnPR9JhFxAAAAA?r=0&rs=1&pid=ImgDetMain&o=7&rm=3') repeat-x;
+  background-size: contain;
+  animation: wave 10s linear infinite;
+}
+
+@keyframes wave {
+  0% { background-position-x: 0; }
+  100% { background-position-x: 1000px; }
+}
+
+.hero-header .overlay {
+  z-index: 2;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 2rem;
+  border-radius: 16px;
+  color: #fff;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.logo {
+  width: 200px;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 4px 6px #000);
+}
+
+.animated-logo {
+  animation: floatLogo 4s ease-in-out infinite;
+}
+
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.hero-header h1 {
+  font-size: 2.8rem;
+  margin: 0.5rem 0;
+  color: #ffd700;
+  text-shadow: 2px 2px 6px #000;
+}
+
+.hero-header h1 i {
+  color: #ff6347;
+  margin: 0 0.5rem;
+}
+
+.hero-header p {
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  text-shadow: 1px 1px 2px #000;
+}
+  #logoutImage {
+    display: none;
+    max-width: 600px;
+    margin: 30px auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  }

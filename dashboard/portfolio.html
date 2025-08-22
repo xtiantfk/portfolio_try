@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ENGR. CHRISTIAN D. NICOLAS - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      z-index: 1000;
+    }
+
+    .nav-left {
+      flex: 1;
+    }
+
+    .toggle-btn {
+      font-size: 24px;
+      text-decoration: none;
+      color: rgb(94, 4, 4);
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: rgb(94, 4, 4);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(to bottom, #ffffff 34%, #1b0878 60%);
+      color: white;
+      padding: 6rem 1rem 2rem;
+      text-align: center;
+      margin-top: 3.5rem;
+    }
+
+    .profile-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .profile-pic {
+      width: 290px;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .profile-name {
+      font-size: 2rem;
+      margin: 0.5rem 0;
+      color: #ffffff;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hire-me-btn {
+      background-color: #ffcc00;
+      color: #003366;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 5px;
+      margin-top: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .hire-me-btn:hover {
+      background-color: #e6b800;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      color: #003366;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background-color: #f5f5f5;
+      height: 100vh;
+      position: fixed;
+      left: 0;
+      top: 0;
+      transition: transform 0.3s ease;
+      transform: translateX(-100%);
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .sidebar.active {
+      transform: translateX(0);
+    }
+
+    .logo {
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .sidebar nav a {
+      display: block;
+      margin: 10px 0;
+      text-decoration: none;
+      color: #333;
+      padding: 8px;
+      border-radius: 4px;
+    }
+
+    .sidebar nav a.active,
+    .sidebar nav a:hover {
+      background-color: #ddd;
+    }
+
+    .main-content {
+      flex: 1;
+      margin-left: 0;
+      transition: margin-left 0.3s ease;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .sidebar.active ~ .main-content {
+      margin-left: 250px;
+    }
+
+    /* Animated text color change */
+    @property --color-1 {
+      syntax: "<color>";
+      inherits: false;
+      initial-value: hsl(97, 100%, 97%);
+    }
+    @property --color-2 {
+      syntax: "<color>";
+      inherits: false;
+      initial-value: hsl(121, 100%, 58%);
+    }
+    @keyframes gradient-change {
+      to {
+        --color-1: hsl(210 100% 59%);
+        --color-2: hsl(310 100% 59%);
+      }
+    }
+    article {
+      animation: gradient-change 2s linear infinite alternate;
+      background: linear-gradient(to right in oklch, var(--color-1), var(--color-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+      text-align: center;
+    }
+
+    /* Floating Hire Me Button */
+    #floatingHireBtn {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background-color: #ffcc00;
+      color: #003366;
+      padding: 0.7rem 1.2rem;
+      font-weight: bold;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      z-index: 999;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+    #floatingHireBtn:hover {
+      background-color: #e6b800;
+      transform: scale(1.05);
+    }
+
+    /* Modern Footer */
+/* Footer */
+.footer {
+  background-color: rgb(79, 31, 99); /* Dark blue background */
+  color: #fff;
+  padding: 3rem 2rem 1rem;
+  margin-top: 3rem;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: auto;
+  gap: 2rem;
+}
+
+.footer-about,
+.footer-links,
+.footer-services {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-about h3 {
+  margin-bottom: 0.8rem;
+}
+
+.footer-about p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.footer-links h4,
+.footer-services h4 {
+  margin-bottom: 1rem;
+}
+
+.footer-links ul,
+.footer-services ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links ul li,
+.footer-services ul li {
+  margin-bottom: 0.6rem;
+}
+
+.footer-links ul li a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer-links ul li a:hover {
+  color: #ffcc00;
+}
+
+.footer-social {
+  margin-top: 1rem;
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social a {
+  text-decoration: none;
+  color: white;
+  font-size: 20px;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Instagram Gradient */
+.footer-social a.instagram {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+/* Facebook Blue */
+.footer-social a.facebook {
+  background-color: #3b5998;
+}
+
+/* Messenger Blue */
+.footer-social a.messenger {
+  background-color: #0078ff;
+}
+
+.footer-social a:hover {
+  transform: scale(1.1);
+  opacity: 0.85;
+}
+
+
+.footer-social a:hover {
+  transform: scale(1.2);
+  color: #ffcc00;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 1rem;
+}
+
+    /* Scroll to Top Button */
+    #scrollTopBtn {
+      display: none; /* Hidden by default */
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      z-index: 1000;
+      font-size: 18px;
+      border: none;
+      outline: none;
+      background-color: #ffcc00;
+      color: #003366;
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 50%;
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    #scrollTopBtn:hover {
+      background-color: #e6b800;
+      transform: scale(1.1);
+    }
+    /* Skills Section */
+    #skills {
+      margin-top: 2rem;
+    }
+
+    .skill {
+      margin-bottom: 1rem;
+    }
+
+    .skill p {
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+    }
+
+    .skill-bar {
+      background-color: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 20px;
+    }
+
+    .skill-fill {
+      background: linear-gradient(90deg, #ffcc00, #e6b800);
+      height: 100%;
+      width: 0;
+      border-radius: 20px;
+      transition: width 1.5s ease-in-out;
+    }
+    .skill p {
+      margin-bottom: 0.3rem;
+      font-weight: bold;
+      color: #202326;
+    }
+
+    .skill-percent {
+      color: #ffcc00;
+    }
+
+    .skill-years {
+      color: #666;
+      font-size: 0.9rem;
+    }
+    .fade-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Project Slider */
+#projects {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: #777;
+  margin-bottom: 40px;
+}
+
+/* Projects Slider */
+.slider-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.slider-container.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slider-image {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.slider-img {
+  width: 100px;
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.75s ease;
+}
+
+.height-small {
+  height: 350px;
+  width: 75px;
+}
+
+.height-medium {
+  height: 450px;
+  width: 75px;
+}
+
+.height-large {
+  height: 550px;
+  width: 75px;
+}
+
+.slider-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(70%);
+}
+
+.slider-img h1 {
+  font-size: 30px;
+  font-weight: bold;
+  color: white;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(270deg);
+  transition: 0.7s ease;
+}
+
+.details {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: none;
+}
+
+.details h2 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.details p {
+  font-size: 14px;
+  color: #ddd;
+}
+/* Hover effect instead of click */
+/* Trigger expansion and info display on hover */
+.slider-img:hover {
+  width: 700px !important;
+  height: 650px !important;
+}
+
+.slider-img:hover h1 {
+  display: none;
+}
+
+.slider-img:hover .details h2,
+.slider-img:hover .details p {
+  display: block;
+}
+
+
+
+.slider-img.active .details {
+  display: block;
+}
+.slider-img {
+  transition: width 0.7s ease, height 0.7s ease;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+  background: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  width: 80%;
+  max-width: 700px;
+  border-radius: 10px;
+  color: #000;
+  position: relative;
+}
+
+.modal-content img {
+  border-radius: 10px;
+}
+
+.close {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #333;
+}
+
+/* Navbar entrance animation */
+.navbar {
+  animation: slideDown 0.7s ease-out both;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Animate nav links on hover */
+.navbar a {
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: rgb(94, 4, 4);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.navbar a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Navbar scroll shadow effect */
+.navbar.scrolled {
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Slide down animation */
+@keyframes slideDown {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+
+/* GRID LAYOUT */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* INFO BOXES */
+.info-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  margin-bottom: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+.info-box i {
+  font-size: 22px;
+  color: #4a90e2;
+  margin-right: 15px;
+}
+
+/* INFO HOVER */
+.info-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* SOCIAL ICONS */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.social-icons a {
+  font-size: 20px;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  animation: bounceIn 0.6s ease forwards;
+  opacity: 0;
+}
+
+.social-icons a.linkedin { background: #0a66c2; }
+.social-icons a.github { background: #333; }
+.social-icons a.email { background: #0078ff; }
+
+.social-icons a:hover {
+  transform: scale(1.2) rotate(8deg);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  opacity: 0.9;
+}
+
+/* AVAILABILITY BOX */
+.availability-box {
+  background: #eef6ff;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+  animation: fadeIn 1s ease forwards;
+  opacity: 0;
+}
+
+.availability-box .available {
+  color: #2ecc71;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+.availability-box .available i {
+  margin-right: 5px;
+}
+
+/* CONTACT FORM */
+.contact-form form {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  animation: slideInRight 0.8s ease forwards;
+  opacity: 0;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* FORM HOVER / FOCUS */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #3578e5;
+  box-shadow: 0 0 6px rgba(53,120,229,0.5);
+  outline: none;
+}
+
+/* BUTTON */
+.contact-form button {
+  background: #3578e5;
+  color: #fff;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-form button i {
+  margin-right: 8px;
+}
+
+.contact-form button:hover {
+  background: #2556a8;
+  transform: scale(1.05);
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.1); opacity: 1; }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+/* ================== RESPONSIVE DESIGN ================== */
+
+/* Tablets (<= 1024px) */
+@media (max-width: 1024px) {
+  main {
+    padding: 1.5rem;
+  }
+
+  header {
+    padding: 4rem 1rem 2rem;
+  }
+
+  .profile-pic {
+    width: 220px;
+    height: 220px;
+  }
+
+  .slider-img:hover {
+    width: 90% !important;
+    height: auto !important;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr; /* stack contact info & form */
+  }
+}
+
+/* Mobile (<= 768px) */
+@media (max-width: 768px) {
+  /* Navbar */
+  .nav-right {
+    display: none; /* hide main nav links */
+  }
+  .navbar {
+    padding: 1rem;
+  }
+  .toggle-btn {
+    font-size: 28px;
+  }
+
+  /* Sidebar for mobile */
+  .sidebar {
+    width: 220px;
+  }
+
+  /* Header */
+  header {
+    margin-top: 2.5rem;
+    padding: 3rem 1rem;
+  }
+  .profile-name {
+    font-size: 1.5rem;
+  }
+  .hire-me-btn {
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+  }
+
+  /* Skills */
+  .skill p {
+    font-size: 0.9rem;
+  }
+
+  /* Projects */
+  .slider-image {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .slider-img {
+    width: 100% !important;
+    height: auto !important;
+  }
+  .slider-img img {
+    height: 200px;
+    object-fit: cover;
+  }
+  .slider-img h1 {
+    font-size: 20px;
+    transform: rotate(0deg);
+  }
+
+  /* Contact form */
+  .contact-form form {
+    padding: 20px;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    font-size: 13px;
+  }
+  .contact-form button {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  /* Footer */
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-social {
+    justify-content: center;
+  }
+}
+
+/* Small Mobile (<= 480px) */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  .profile-pic {
+    width: 160px;
+    height: 160px;
+  }
+
+  .profile-name {
+    font-size: 1.3rem;
+  }
+
+  .hire-me-btn,
+  #floatingHireBtn {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.9rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  /* Contact info */
+  .info-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .info-box i {
+    margin-bottom: 8px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 2rem 1rem;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <br><br><br><br>
+    <h2 class="logo">🚀 MyPortal</h2>
+    <nav>
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="#">📁 Projects</a>
+      <a href="portfolio.html">📊 Portfolio</a>
+      <a href="#">⚙️ Settings</a>
+      <a href="#">🔒 Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="javascript:void(0);" class="toggle-btn" onclick="toggleSidebar()">☰</a>
+      <span class="logo">XTIAN</span>
+    </div>
+    <div class="nav-right">
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Header -->
+ <header class="fade-section">
+    <div class="profile-container">
+      <img src="xtianpogiprofile.jpg" alt="ENGR. CHRISTIAN D. NICOLAS" class="profile-pic" />
+      <article>
+        <h1 class="profile-name">ENGR. CHRISTIAN D. NICOLAS</h1>
+        <p>Engineer | Innovator | Problem Solver</p>
+      </article>
+      <button class="hire-me-btn" onclick="window.location.href='mailto:christian.nicolas@example.com';">Hire Me</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- About Section -->
+    <section id="about" class="fade-section">
+      <h2>About Me</h2>
+      <p>I am ENGR. CHRISTIAN D. NICOLAS, a dedicated and results-oriented engineer with a passion for innovation and practical problem solving. With a strong foundation in engineering principles and hands-on experience in technical projects, I aim to create efficient and sustainable solutions that make a real impact.</p>
+    </section>
+
+    <!-- Skill Section -->
+    <section id="skills" class="fade-section">
+  <h2>My Skills</h2>
+
+  <div class="skill" data-percent="70" data-experience=" 3 months">
+    <p>HTML — <span class="skill-percent">0%</span> (<span class="skill-years">0</span>)</p>
+    <div class="skill-bar">
+      <div class="skill-fill"></div>
+    </div>
+  </div>
+
+  <div class="skill" data-percent="65" data-experience="2 months 12 days">
+    <p>CSS — <span class="skill-percent">0%</span> (<span class="skill-years">0</span>)</p>
+    <div class="skill-bar">
+      <div class="skill-fill"></div>
+    </div>
+  </div>
+
+  <div class="skill" data-percent="65" data-experience="2 months 12 days">
+    <p>JavaScript — <span class="skill-percent">0%</span> (<span class="skill-years">0</span>)</p>
+    <div class="skill-bar">
+      <div class="skill-fill"></div>
+    </div>
+  </div>
+
+  <div class="skill" data-percent="55" data-experience="4 months">
+    <p>Python — <span class="skill-percent">0%</span> (<span class="skill-years">0</span>)</p>
+    <div class="skill-bar">
+      <div class="skill-fill"></div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Projects Section -->
+    <section id="projects">
+  <div class="container">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-subtitle">A selection of my recent works.</p>
+
+    <div class="slider-container">
+      <div class="slider-image">
+
+        <div class="slider-img height-large">
+          <img src="portfolio.png" alt="Portfolio Website" />
+          <h1>Portfolio</h1>
+          <div class="details">
+            <h2>Portfolio Website</h2>
+            <p>Modern personal portfolio showcasing skills and projects.</p>
+          </div>
+        </div>
+
+        <div class="slider-img height-small">
+          <img src="edu_notify.png" alt="Edu-Notify" />
+          <h1>Edu-Notify</h1>
+          <div class="details">
+            <h2>Edu-Notify</h2>
+            <p>Fully functional e-commerce platform with cart & checkout.</p>
+          </div>
+        </div>
+
+        <div class="slider-img height-medium">
+          <img src="software_design.png" alt="Task Manager" />
+          <h1>CEAEIS</h1>
+          <div class="details">
+            <h2>Computer Engineering Alumni and Employee Information System</h2>
+            <p>The Computer Engineering Alumni and Employer Information System project, known as the CPEAEIS, aims to improve the career prospects and academic experiences of the Computer Engineering alumni and present students.
+            </p><br>
+            <p>It provides a platform for alumni to connect with employers, share job opportunities, and access resources that enhance their professional development.</p>
+            <br><p>The primary target population of the CpE AEIS project includes Computer Engineering alumni from our institution, as well as current CpE students.
+            </p>
+
+          </div>
+        </div>
+
+        <div class="slider-img height-large">
+          <img src="xtianpogiprofile.jpg" alt="Weather App" />
+          <h1>Weather</h1>
+          <div class="details">
+            <h2>Weather App</h2>
+            <p>Real-time weather updates using an API.</p>
+          </div>
+        </div>
+
+        <div class="slider-img height-small">
+          <img src="xtianpogiprofile.jpg" alt="Chat App" />
+          <h1>Chat</h1>
+          <div class="details">
+            <h2>Chat Application</h2>
+            <p>Live chat built with Node.js and Socket.IO.</p>
+          </div>
+        </div>
+
+        <div class="slider-img height-medium">
+          <img src="xtianpogiprofile.jpg" alt="Blog CMS" />
+          <h1>ONGOING</h1>
+          <div class="details">
+            <h2>Blog CMS</h2>
+            <p>Custom content management system with PHP and MySQL.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+    <section id="contact" class="contact-section">
+  <div class="container">
+    <div class="contact-grid">
+      
+      <!-- Contact Information -->
+      <div class="contact-info">
+        <h2>Contact Information</h2>
+        <p>I'm always open to discussing new opportunities, innovative projects, and potential collaborations. 
+          Feel free to reach out through any of the following channels.</p>
+
+        <div class="info-box">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <strong>Email</strong>
+            <p>christian.nicolas@engineer.com</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <i class="fas fa-phone-alt"></i>
+          <div>
+            <strong>Phone</strong>
+            <p>+63 917 123 4567</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <strong>Location</strong>
+            <p>Metro Manila, Philippines</p>
+          </div>
+        </div>
+
+        <!-- Social Media -->
+        <h3>Connect With Me</h3>
+        <div class="social-icons">
+          <a href="https://linkedin.com/in/yourusername" class="linkedin" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/yourusername" class="github" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="mailto:christian.nicolas@engineer.com" class="email"><i class="fas fa-envelope"></i></a>
+        </div>
+
+        <!-- Availability -->
+        <div class="availability-box">
+          <h4>Current Availability</h4>
+          <p>I'm currently available for new projects and consulting opportunities.</p>
+          <span class="available"><i class="fas fa-check-circle"></i> Available for projects</span>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form">
+        <h2>Send Me a Message</h2>
+        <form action="send_message.php" method="POST">
+          <div class="form-group">
+            <input type="text" name="name" placeholder="Your full name" required>
+            <input type="email" name="email" placeholder="your.email@example.com" required>
+          </div>
+          <input type="text" name="subject" placeholder="What's this about?" required>
+          <textarea name="message" rows="5" placeholder="Tell me about your project or inquiry..." required></textarea>
+          <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Floating Hire Me Button -->
+  <a href="mailto:christian.nicolas@example.com" id="floatingHireBtn">💼 Hire Me</a>
+
+  <div id="projectModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2 id="modalTitle"></h2>
+    <img id="modalImage" style="width: 100%; max-height: 300px; object-fit: cover;" />
+    <p id="modalDescription"></p>
+  </div>
+</div>
+
+
+  <!-- Footer -->
+  <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <!-- About -->
+    <div class="footer-about">
+      <h3>ENGR. CHRISTIAN D. NICOLAS</h3>
+      
+      <p><i>📧</i> christiannicolas081@gmail.com</p>
+      <p><i>📱</i> +63 909 487 8545</p>
+      <p><i>📍</i> Baggao Cagayan, Philippines</p>
+
+      <div class="footer-social">
+  <a href="https://www.instagram.com/xtian_tf" class="instagram" target="_blank">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="https://www.facebook.com/Xtian122403" class="facebook" target="_blank">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+  <a href="https://www.messenger.com/e2ee/t/29183663681281776" class="messenger" target="_blank">
+    <i class="fab fa-facebook-messenger"></i>
+  </a>
+</div>
+
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Services -->
+    <div class="footer-services">
+      <h4>Services</h4>
+      <ul>
+        <li>System Design & Analysis</li>
+        <li>Project Management</li>
+        <li>Automation Solutions</li>
+        <li>Renewable Energy Systems</li>
+        <li>Smart Building Technology</li>
+        <li>Engineering Consulting</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    <p>&copy; 2025 Christian D. Nicolas. All rights reserved.</p>
+    <p>Designed & Developed with ❤️ for Engineering Excellence</p>
+  </div>
+</footer>
+
+
+<!-- JavaScript -->
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  // --- Sidebar Toggle ---
+  const sidebar = document.getElementById('sidebar');
+  window.toggleSidebar = function() {
+    sidebar.classList.toggle('active');
+  };
+  sidebar.classList.remove('active'); // Ensure hidden on load
+
+  // --- Smooth Scrolling ---
+  document.querySelectorAll('.nav-right a, .footer-links a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if(targetId.startsWith('#')) {
+        e.preventDefault();
+        const targetElement = document.querySelector(targetId);
+        if(targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 70,
+            behavior: 'smooth'
+          });
+        }
+      }
+    });
+  });
+
+  // --- Skills Animation ---
+  const skills = document.querySelectorAll(".skill");
+  function animateSkills() {
+    skills.forEach(skill => {
+      const skillTop = skill.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+
+      if (skillTop < windowHeight - 50 && !skill.classList.contains('animated')) {
+        skill.classList.add('animated'); // Animate only once
+
+        const fill = skill.querySelector(".skill-fill");
+        const percent = parseInt(skill.dataset.percent);
+        const years = skill.dataset.experience;
+        const percentElem = skill.querySelector(".skill-percent");
+        const yearsElem = skill.querySelector(".skill-years");
+
+        fill.style.width = percent + "%";
+        yearsElem.textContent = years;
+
+        // Count animation
+        let count = 0;
+        const interval = setInterval(() => {
+          if (count >= percent) clearInterval(interval);
+          else {
+            count++;
+            percentElem.textContent = count + "%";
+          }
+        }, 20);
+      }
+    });
+  }
+  window.addEventListener("scroll", animateSkills);
+  window.addEventListener("load", animateSkills);
+
+  // --- Fade-In Sections ---
+  const fadeSections = document.querySelectorAll(".fade-section");
+  const fadeObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  fadeSections.forEach(section => fadeObserver.observe(section));
+
+  // --- Slider Reveal ---
+  const sliderSection = document.querySelector(".slider-container");
+  if(sliderSection) {
+    const sliderObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          sliderSection.classList.add("show");
+          obs.unobserve(sliderSection);
+        }
+      });
+    }, { threshold: 0.2 });
+    sliderObserver.observe(sliderSection);
+  }
+
+  // --- Scroll to Top Button ---
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  window.onscroll = function() {
+    if(document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      scrollBtn.style.display = 'block';
+    } else {
+      scrollBtn.style.display = 'none';
+    }
+  };
+  window.scrollToTop = function() {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+
+});
+
+const modal = document.getElementById("projectModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalImage = document.getElementById("modalImage");
+const modalDescription = document.getElementById("modalDescription");
+const closeBtn = document.querySelector(".modal .close");
+
+document.querySelectorAll(".slider-img").forEach(item => {
+  item.addEventListener("click", () => {
+    const img = item.querySelector("img").src;
+    const title = item.querySelector(".details h2").textContent;
+    const desc = item.querySelector(".details p").textContent;
+
+    modalTitle.textContent = title;
+    modalImage.src = img;
+    modalDescription.textContent = desc;
+
+    modal.style.display = "block";
+  });
+});
+
+closeBtn.onclick = function () {
+  modal.style.display = "none";
+};
+
+window.onclick = function (event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+};
+// Navbar scroll shadow effect
+window.addEventListener('scroll', function() {
+  const navbar = document.querySelector('.navbar');
+  if (window.scrollY > 10) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+</script>
+
+  <!-- Scroll to Top Button -->
+<button id="scrollTopBtn" title="Go to top">⬆</button>
+
+</body>
+</html>

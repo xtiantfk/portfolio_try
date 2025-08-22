@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body { margin: 0; font-family: 'Poppins', sans-serif; background-color: #f5f7fa; color: #333; }
+        .top-header { background: #05559b; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 15px 40px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+        .top-header h1 { margin: 0; font-size: 1.8rem; letter-spacing: 1px; }
+        ul.navbar { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
+        ul.navbar li a { position: relative; color: #fff; text-decoration: none; padding: 6px 60px; transition: color 0.3s ease; font-weight: 500; }
+        .effect-stroke::after { content: ""; position: absolute; bottom: -3px; left: 50%; width: 0; height: 2px; background: #ffd700; transform: translateX(-50%); transition: width 0.3s ease; }
+        .effect-stroke:hover::after { width: 80%; }
+        .content { min-height: 60vh; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 40px 20px; }
+        .description { font-family: 'Pacifico', cursive; font-size: 1.8rem; color: #444; font-weight: 400; text-align: center; max-width: 80%; line-height: 1.5; opacity: 0; transform: translateY(10px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .description.show { opacity: 1; transform: translateY(0); }
+        .animated-title { font-size: 2.5rem; font-weight: bold; display: inline-block; overflow: hidden; white-space: nowrap; }
+        .key { background: #05559b; color: white; padding: 6px 12px; border-radius: 6px; display: inline-block; margin: 0 4px; opacity: 0; transform: translateY(20px); animation: slideIn 0.5s forwards; }
+        .key:nth-child(1) { animation-delay: 0s; }
+        .key:nth-child(2) { animation-delay: 0.5s; }
+        .key:nth-child(3) { animation-delay: 1s; }
+        .key.graduate { background: #ffd700; color: black; }
+        .key:hover { transform: translateY(-5px) scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+        @keyframes slideIn { to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="top-header">
+        <h1 class="animated-title">
+            <span class="key">Ctrl</span> + 
+            <span class="key">Alt</span> + 
+            <span class="key graduate">Graduate</span>
+        </h1>
+        <ul class="navbar">
+            <li><a href="lab_activity4.html" class="effect-stroke">home</a></li>
+            <li><a href="lab1.html" class="effect-stroke">lab1</a></li>
+            <li><a href="lab2.html" class="effect-stroke">lab2</a></li>
+            <li><a href="lab3.html" class="effect-stroke">lab3</a></li>
+            <li><a href="lab4.html" class="effect-stroke">lab4</a></li>
+            <li><a href="lab5.html" class="effect-stroke">lab5</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <h2>Lab 1</h2>
+        <h5 class="description"></h5>
+    </div>
+
+<script>
+const descriptions = [
+    "Welcome to Lab 1 — experimenting begins here.",
+    "Learning, coding, and debugging one step at a time.",
+    "The first step to mastery starts here."
+];
+let index = 0;
+const descElement = document.querySelector('.description');
+
+function changeDescription() {
+    descElement.classList.remove('show');
+    setTimeout(() => {
+        descElement.textContent = descriptions[index];
+        descElement.classList.add('show');
+        index = (index + 1) % descriptions.length;
+    }, 800);
+}
+changeDescription();
+setInterval(changeDescription, 5000);
+</script>
+</body>
+</html>

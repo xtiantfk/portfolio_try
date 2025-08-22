@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Van GPS Tracker</title>
+</head>
+<body>
+<h2>Van GPS Tracker</h2>
+<p>Status: <span id="status">Waiting...</span></p>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore.js"></script>
+
+<script>
+  // TODO: Paste your Firebase config here
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT_ID.appspot.com",
+    messagingSenderId: "YOUR_MESSAGING_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  const app = firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  const vanId = prompt("Enter Van ID (e.g., VAN-001):");
+
+  document.getElementById("status").textContent = "Sending location...";
+
+  function updateLocation(position) {
+    const { latitude, longitude } = position.coords;
+
+    db.collection("vans").doc(vanId).set({
+      lat: latitude,
+      lng: longitude,
+      updatedAt: new Date()
+    });
+
+    document.getElementById("status").textContent = `Sent: ${latitude}, ${longitude}`;
+  }
+
+  if (navigator.geolocation) {
+    navigator.geolocation.watchPosition(updateLocation, err => {
+      console.error(err);
+    }, {
+      enableHighAccuracy: true,
+      maximumAge: 0,
+      timeout: 5000
+    });
+  } else {
+    alert("Geolocation not supported.");
+  }
+</script>
+</body>
+</html>
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyB5FDmGptVd8jk1RyblYyZrPBxFVYOMhR8",
+  authDomain: "practice-e8118.firebaseapp.com",
+  projectId: "practice-e8118",
+  storageBucket: "practice-e8118.firebasestorage.app",
+  messagingSenderId: "920501773260",
+  appId: "1:920501773260:web:2d99157bffdfa9b0f1f369",
+  measurementId: "G-H8HZ7Y6TNP"
+};

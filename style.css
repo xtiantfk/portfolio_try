@@ -1,0 +1,264 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  margin-top: 60px;
+  background: linear-gradient(to right, #e0f7fa, #ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 75vh;
+  overflow: hidden;
+  flex-direction: column;
+}
+
+/* Landing Page */
+.landing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, #e0f7fa, #ffffff);
+  color: rgb(148, 14, 14);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  flex-direction: column;
+  text-align: center;
+  margin: auto;
+  padding: 0%;
+}
+
+.landing-content h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.landing-content p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.landing-content .btn {
+  background: rgb(110, 135, 255);
+  color: #1e2a78;
+  padding: 10px 20px;
+  font-size: 12px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.container {
+  display: flex;
+  width: 900px;
+  background: linear-gradient(135deg, #0e83a4, #d0d0d0);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  flex-wrap: wrap;
+}
+
+.left {
+  flex: 1;
+  background: linear-gradient(135deg, #512cb7, #9dacd3);
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.left img {
+  border-radius: 50%;
+  background: white;
+  object-fit: cover;
+  width: 200px;
+  height: 200px;
+}
+
+.left h1 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+
+.left p {
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.left button {
+  padding: 12px 30px;
+  background: white;
+  color: #3c61cf;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.left hr {
+  border: none;
+  border-top: 3px solid #ffffff;
+  width: 80%;
+  margin: 20px 0;
+}
+
+.form-container {
+  flex: 1;
+  padding: 40px;
+}
+
+.form-container h2 {
+  margin-bottom: 20px;
+  color: #000310;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.form-options input {
+  margin-right: 6px;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  background: #102872;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.toggle {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.toggle a {
+  color: #000000;
+  text-decoration: none;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  width: 90%;
+  max-width: 500px;
+  padding: 30px;
+  border-radius: 12px;
+  position: relative;
+  animation: fadeIn 0.3s ease;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 24px;
+  color: #888;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    width: 90%;
+  }
+
+  .left {
+    display: none;
+  }
+}
+.modal-content {
+  position: relative;
+  top: 0;
+  left: 0;
+  margin: auto;
+}
+/* Sidebar toggle styles */
+.toggle-btn {
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #1e2a78;
+  margin-right: 20px;
+}
+
+/* For sidebar hidden state */
+.sidebar.hidden {
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+
+.sidebar {
+  width: 220px;
+  background: #1e2a78;
+  color: #fff;
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+/* Shift main content if needed */
+.main-content.full {
+  margin-left: 0;
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MyPortal Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <h2 class="logo">🚀 MyPortal</h2>
+    <nav>
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="#">📁 Projects</a>
+      <a href="dashboard/portfolio.html">📊 Portfolio</a>
+      <a href="#">⚙️ Settings</a>
+      <a href="#">🔒 Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+      <h1>Welcome back!</h1>
+      <div>
+        <div class="search-container">
+  <input type="text" class="search-input" placeholder="Search..." />
+  <button class="search-btn" onclick="toggleSearch()">🔍</button>
+</div>
+        <button class="topbar-user">🔔</button>
+        <div class="user-info">👤User</div>
+      </div>
+    </header>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2023 MyPortal. All rights reserved.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
